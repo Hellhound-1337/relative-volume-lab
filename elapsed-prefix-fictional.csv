@@ -1,0 +1,10 @@
+feed,symbol,series,unit,session_date,zone,open_local,close_local,bar_minutes,flagged,bar_end_utc,executed_volume
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-07,America/New_York,09:30,11:00,30,0,2024-03-07T15:00:00Z,100
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-07,America/New_York,09:30,11:00,30,0,2024-03-07T15:30:00Z,45
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-07,America/New_York,09:30,11:00,30,0,2024-03-07T16:00:00Z,9
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-08,America/New_York,09:30,11:00,30,0,2024-03-08T15:00:00Z,140
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-08,America/New_York,09:30,11:00,30,0,2024-03-08T15:30:00Z,95
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-08,America/New_York,09:30,11:00,30,0,2024-03-08T16:00:00Z,14
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-11,America/New_York,09:30,11:00,30,0,2024-03-11T14:00:00Z,180
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-11,America/New_York,09:30,11:00,30,0,2024-03-11T14:30:00Z,210
+QA-FICTION,ELAPSED,label-1,fictional_units,2024-03-11,America/New_York,09:30,11:00,30,0,2024-03-11T15:00:00Z,30
