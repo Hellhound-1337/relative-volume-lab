@@ -1,8 +1,12 @@
 # Relative Volume Measurement Lab
 
-I wanted a useful volume comparison that did not erase market-clock differences or quietly fill missing observations.
+**Twice the usual volume, zero volume and no reading belong in three different cells.**
 
-## Demonstration
+In the fictional replay, two earlier sessions recorded 95 and 110 units at the same time of day. Their median is 102.5. The current 205 units therefore measure exactly 2×. A recorded zero yields 0×. A missing bar leaves the ratio undefined.
+
+Inspect the session clock before changing the reference period. A shortened session can remove a comparison slot altogether. The ratio describes volume and carries no prediction about price.
+
+## Run the example
 
 Requires Python 3.10 or later and a local browser. No accounts, services, or
 third-party packages are required.
@@ -13,26 +17,14 @@ Open the printed loopback URL. Run the default same-time fictional session examp
 
 Stop the local server with Ctrl+C.
 
-## Make the denominator prove it is comparable
+## What enters the denominator
 
-**Data flow.** Schedule and feed profile → normalize date and bar-end timestamp → restrict to completed eligible same-time slots → select earlier matching sessions → calculate mean or median baseline → output value, missing/quality state, and ratio only when eligible. In cumulative mode, a missing prefix cannot be treated as zero.
+Use Python with IANA time zone data. The schedule and feed profile determine which bars were complete at the cutoff. Only earlier, eligible sessions at a matching time enter the reference set. Compare the median with the mean to see how an unusual observation changes the baseline. In cumulative mode, a gap in the earlier bars can invalidate the whole comparison.
 
-**Decision and evidence.** Here 205 divided by the median of 95 and 110 is exactly 2×. A measured zero against a valid positive denominator is a real 0×; a missing bar cannot produce either. That separation matters around shortened sessions and daylight-saving transitions. A median resists individual outliers, while a mean reflects them; both depend on a comparable cohort and a minimum amount of eligible history.
+A separate historical evaluation covered 111 eligible AAPL slots, 111 SPY slots and 109 IBM slots. The licensed rows remain outside this checkout. The fictional fixture is sufficient to check the arithmetic.
 
-**Sources, limits and next test.** Separate historical evaluations covered 111 AAPL, 111 SPY and 109 IBM eligible slots; the licensed rows are not distributed. Future checks should preserve feed and tick/calendar version identities while comparing short-session and shifted-regime behavior. There is no live feed or return inference.
+## Check the calculations
 
-**Reproduce the screened snapshot.** Run `python3 -B forge_app.py --port 0` with Python and IANA timezone data, open the printed loopback URL, select the same-time fictional replay and inspect 2×, real zero, and missing side by side. Stop with Ctrl+C. Keep the bundled fixture if an authorized source is unavailable.
+From the repository root, run the local tests.
 
-## Checkout map
-
-- [forge_app.py](forge_app.py)
-
-## Visual evidence
-
-No screenshot is bundled with this review snapshot. The professional case study retains the existing labeled visual evidence.
-
-[Professional case study](https://app.notion.com/p/43298b9d180981e288cff68308ca4b2a)
-
-## Sources and redistribution
-
-Private review snapshot; no public distribution license is granted here.
+    python3 -B -m unittest discover
